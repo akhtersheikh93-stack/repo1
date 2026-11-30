@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Sankalp UPSC</string>
+    <string name="tagline">Concise UPSC Mastery from Authentic Sources</string>
+    <string name="nav_ask">Ask</string>
+    <string name="nav_summaries">Summaries</string>
+    <string name="nav_quiz">Mock Quiz</string>
+    <string name="nav_schedule">Schedule</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="auth_headline">Your Civil Services Revision Desk</string>
+    <string name="auth_subtitle">Instant authentic-source answers, daily 10-question Prelims mocks, crisp revision summaries, and adaptive UPSC study schedules.</string>
+    <string name="ask_placeholder">Ask any UPSC or current affairs topic…</string>
+    <string name="ask_action">Explain Concisely</string>
+    <string name="summary_placeholder">Enter topic for 30-second revision card…</string>
+    <string name="quiz_topic_placeholder">Enter any UPSC topic or pick below…</string>
+    <string name="start_daily_quiz">Generate 10-Q Daily Mock</string>
+    <string name="save_to_vault">Save to Vault</string>
+    <string name="saved_to_vault">Saved in Vault</string>
+    <string name="authentic_sources_label">Authentic Sources</string>
+    <string name="cd_hero_desk">Editorial scholar desk illustration</string>
+    <string name="cd_app_logo">Sankalp UPSC crest</string>
+    <string name="cd_profile">Aspirant profile and sign out</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_delete">Delete item</string>
+    <string name="cd_pin">Pin note for quick revision</string>
+    <string name="cd_search">Search topic</string>
+</resources>

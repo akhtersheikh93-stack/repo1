@@ -1,0 +1,248 @@
+{
+  "entities": {
+    "RevisionNote": {
+      "title": "RevisionNote",
+      "description": "A concise UPSC topic answer or structured quick revision summary saved by an aspirant with authentic sources.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Topic or summary title (1-200 chars)."
+        },
+        "subject": {
+          "type": "string",
+          "description": "UPSC GS Paper or subject tag (e.g., GS-II Polity, Current Affairs)."
+        },
+        "noteType": {
+          "type": "string",
+          "enum": ["ANSWER", "SUMMARY"],
+          "description": "Whether the note originated from Topic Ask or Quick Summary."
+        },
+        "gist": {
+          "type": "string",
+          "description": "Concise 30-second core takeaway for quick revision."
+        },
+        "bulletPoints": {
+          "type": "array",
+          "description": "High-yield revision bullet points (1-20 items)."
+        },
+        "prelimsFacts": {
+          "type": "array",
+          "description": "Key Prelims facts and common traps (0-12 items)."
+        },
+        "mainsAngle": {
+          "type": "string",
+          "description": "UPSC Mains GS relevance and analytical perspective."
+        },
+        "mnemonic": {
+          "type": "string",
+          "description": "Memory hook or retention aid."
+        },
+        "sources": {
+          "type": "array",
+          "description": "Authentic reference sources cited (NCERT, PIB, PRS, Constitution, etc.)."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the note is pinned for rapid revision."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (clients must submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "subject",
+        "noteType",
+        "gist",
+        "bulletPoints",
+        "prelimsFacts",
+        "mainsAngle",
+        "mnemonic",
+        "sources",
+        "pinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "A completed 10-question daily UPSC mock quiz attempt with explanations, authentic sources, and UPSC negative-marking score.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "topic": {
+          "type": "string",
+          "description": "Selected UPSC quiz topic."
+        },
+        "subject": {
+          "type": "string",
+          "description": "GS paper / subject category."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD for tracking daily 10-question completion and streaks."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total MCQs in attempt (typically 10)."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Number of correct answers."
+        },
+        "wrongCount": {
+          "type": "integer",
+          "description": "Number of incorrect answers."
+        },
+        "skippedCount": {
+          "type": "integer",
+          "description": "Number of skipped questions."
+        },
+        "accuracyPercent": {
+          "type": "integer",
+          "description": "Accuracy percentage (0-100)."
+        },
+        "upscScore": {
+          "type": "number",
+          "description": "UPSC Prelims net score (+2 correct, -0.66 wrong)."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Time taken in seconds."
+        },
+        "sourcesSummary": {
+          "type": "array",
+          "description": "Authentic sources referenced across the quiz questions."
+        },
+        "questions": {
+          "type": "array",
+          "description": "List of question review maps (question, options, correctIndex, selectedIndex, explanation, source)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Submission server timestamp (clients must submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "topic",
+        "subject",
+        "dateKey",
+        "totalQuestions",
+        "correctCount",
+        "wrongCount",
+        "skippedCount",
+        "accuracyPercent",
+        "upscScore",
+        "durationSeconds",
+        "sourcesSummary",
+        "questions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyPlan": {
+      "title": "StudyPlan",
+      "description": "A personalized UPSC study schedule with daily revision blocks, authentic booklists, and completion tracking.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Study schedule title."
+        },
+        "examStage": {
+          "type": "string",
+          "enum": ["PRELIMS", "MAINS", "INTEGRATED"],
+          "description": "Target UPSC stage."
+        },
+        "dailyHours": {
+          "type": "integer",
+          "description": "Target study hours per day (1-16)."
+        },
+        "durationDays": {
+          "type": "integer",
+          "description": "Duration of schedule in days (1-90)."
+        },
+        "focusSubjects": {
+          "type": "array",
+          "description": "Priority UPSC subjects included in this plan."
+        },
+        "tasks": {
+          "type": "array",
+          "description": "List of study block maps (taskId, dayLabel, timeSlot, subject, topic, sourceBook, completed)."
+        },
+        "completedTaskCount": {
+          "type": "integer",
+          "description": "Count of completed study blocks."
+        },
+        "totalTaskCount": {
+          "type": "integer",
+          "description": "Total number of study blocks."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (clients must submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "examStage",
+        "dailyHours",
+        "durationDays",
+        "focusSubjects",
+        "tasks",
+        "completedTaskCount",
+        "totalTaskCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/revisionNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/RevisionNote" },
+      "description": "User-scoped saved UPSC revision notes and topic summaries."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "User-scoped immutable daily 10-question UPSC mock quiz attempts and progress history."
+    },
+    "/users/{userId}/studyPlans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlan" },
+      "description": "User-scoped personalized UPSC study schedules with checkable revision tasks."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Sankalp UPSC",
+  "description": "UPSC exam companion with concise, authentic-source answers, quick revision summaries, mock quizzes, and adaptive study schedules.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
